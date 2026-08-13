@@ -2,16 +2,22 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ExternalLink, Moon, Sun } from "lucide-react";
-import { useEffect, useSyncExternalStore } from "react";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+
+import { BioEvidenceLogo } from "@/components/bioevidence-logo";
 
 const navigation = [
-  { href: "/", label: "Home" },
-  { href: "/shared-task", label: "Explorer" },
-  { href: "/case-study", label: "Study" },
+  { href: "/", label: "Product" },
+  { href: "/preview", label: "Preview" },
+  { href: "/docs", label: "Docs" },
+];
+
+const menuNavigation = [
   { href: "/results", label: "Results" },
-  { href: "/thesis", label: "Thesis" },
   { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+  { href: "/account", label: "Account" },
 ];
 
 type ColorMode = "paper" | "focus";
@@ -46,6 +52,7 @@ function saveColorMode(nextMode: ColorMode) {
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
   const colorMode = useSyncExternalStore(
     subscribeColorMode,
     getClientColorMode,
@@ -65,13 +72,13 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="shell header-inner">
         <Link className="site-brand" href="/" aria-label="BioEvidence AI home">
-          <span>
-            <strong>BioEvidence AI</strong>
-            <small>PubMed-grounded answers</small>
-          </span>
+          <BioEvidenceLogo
+            className="bio-logo-mark site-brand-wordmark"
+            variant="wordmark"
+          />
         </Link>
 
-        <nav className="primary-nav" aria-label="BioEvidence AI sections">
+        <nav className="primary-nav" aria-label="Primary BioEvidence AI sections">
           {navigation.map((item) => {
             const active =
               item.href === "/"
@@ -91,16 +98,12 @@ export function SiteHeader() {
         </nav>
 
         <div className="header-actions">
-          <a
-            className="header-link"
-            href="https://cbsag.me"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Open Ganesh Chandrasekar portfolio"
-          >
-            <span>Portfolio</span>
-            <ExternalLink size={14} aria-hidden="true" />
-          </a>
+          <Link className="header-signin" href="/signin">
+            Sign in
+          </Link>
+          <Link className="header-cta" href="/request-access">
+            Request access
+          </Link>
           <button
             className="theme-toggle"
             type="button"
@@ -123,7 +126,52 @@ export function SiteHeader() {
             )}
             <span>{colorMode === "paper" ? "Focus" : "Paper"}</span>
           </button>
+          <button
+            className="mobile-menu-button"
+            type="button"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? (
+              <X size={17} aria-hidden="true" />
+            ) : (
+              <Menu size={17} aria-hidden="true" />
+            )}
+          </button>
         </div>
+
+        {menuOpen ? (
+          <div className="mobile-nav-panel">
+            <nav aria-label="BioEvidence AI menu">
+              {[...navigation, ...menuNavigation].map((item) => {
+                const active =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(item.href);
+                return (
+                  <Link
+                    className={active ? "active" : ""}
+                    href={item.href}
+                    key={item.href}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
+            <div>
+              <Link href="/signin" onClick={() => setMenuOpen(false)}>
+                Sign in
+              </Link>
+              <Link href="/request-access" onClick={() => setMenuOpen(false)}>
+                Request access
+              </Link>
+            </div>
+          </div>
+        ) : null}
       </div>
     </header>
   );

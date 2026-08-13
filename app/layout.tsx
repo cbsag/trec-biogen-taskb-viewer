@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s · BioEvidence AI",
   },
   description:
-    "Interactive demonstration of evidence-grounded biomedical question answering systems evaluated on TREC BioGen 2025.",
+    "Evidence-grounded biomedical question answering with transparent PubMed citations and product-ready review workflows.",
 };
 
 export default function RootLayout({
@@ -30,8 +30,9 @@ export default function RootLayout({
               <span>Evidence-grounded biomedical question answering</span>
             </div>
             <p>
-              Research demo by Ganesh Chandrasekar using precomputed TREC
-              BioGen runs with PubMed-linked evidence.
+              Built by Ganesh Chandrasekar. The public preview uses
+              PubMed-linked evidence outputs while the live QA backend is being
+              prepared.
               <span>For exploration only, not clinical guidance.</span>
             </p>
           </div>
