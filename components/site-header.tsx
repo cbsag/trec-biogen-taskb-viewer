@@ -10,11 +10,12 @@ import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 const navigation = [
   { href: "/", label: "Product" },
-  { href: "/preview", label: "Ask" },
+  { href: "/ask", label: "Ask" },
   { href: "/docs", label: "Docs" },
 ];
 
 const menuNavigation = [
+  { href: "/preview", label: "Examples" },
   { href: "/results", label: "Results" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },

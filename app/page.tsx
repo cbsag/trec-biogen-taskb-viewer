@@ -49,9 +49,8 @@ export default function ProductHomePage() {
     sample.curated_topics_with_answers.find(
       (topic) => topic.id === sample.demo_defaults.topic_id,
     ) ?? sample.curated_topics_with_answers[0];
-  const previewHref = `/preview?${new URLSearchParams({
-    topic: defaultTopic.id,
-    system: sample.demo_defaults.system_id,
+  const askHref = `/ask?${new URLSearchParams({
+    question: defaultTopic.question,
   }).toString()}`;
   const denseWide = officialResults.find((result) => result.id === "D")!;
   const sparseWide = officialResults.find((result) => result.id === "E")!;
@@ -73,7 +72,7 @@ export default function ProductHomePage() {
           </p>
 
           <div className="product-landing-actions">
-            <Link className="product-primary-action" href={previewHref}>
+            <Link className="product-primary-action" href={askHref}>
               <Search size={16} aria-hidden="true" />
               Ask a question
             </Link>
@@ -83,7 +82,7 @@ export default function ProductHomePage() {
             </Link>
           </div>
 
-          <Link className="product-search-strip" href={previewHref}>
+          <Link className="product-search-strip" href={askHref}>
             <span aria-hidden="true">
               <Search size={17} />
             </span>

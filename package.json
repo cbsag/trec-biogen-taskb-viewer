@@ -9,7 +9,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "worker:live": "python3 workers/live_qa_worker.py"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.4",
