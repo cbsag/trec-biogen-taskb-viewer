@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, Moon, Sun, X } from "lucide-react";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 import { BioEvidenceLogo } from "@/components/bioevidence-logo";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 const navigation = [
   { href: "/", label: "Product" },
-  { href: "/preview", label: "Preview" },
+  { href: "/preview", label: "Ask" },
   { href: "/docs", label: "Docs" },
 ];
 
@@ -53,6 +54,8 @@ function saveColorMode(nextMode: ColorMode) {
 export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isSignedIn, setIsSignedIn] = useState(false);
+  const supabase = useMemo(() => createSupabaseBrowserClient(), []);
   const colorMode = useSyncExternalStore(
     subscribeColorMode,
     getClientColorMode,
@@ -62,6 +65,25 @@ export function SiteHeader() {
   useEffect(() => {
     document.documentElement.dataset.theme = colorMode;
   }, [colorMode]);
+
+  useEffect(() => {
+    let active = true;
+
+    supabase.auth.getUser().then(({ data }) => {
+      if (active) setIsSignedIn(Boolean(data.user));
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setIsSignedIn(Boolean(session?.user));
+    });
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, [supabase]);
 
   function toggleColorMode() {
     const nextMode = colorMode === "paper" ? "focus" : "paper";
@@ -98,12 +120,20 @@ export function SiteHeader() {
         </nav>
 
         <div className="header-actions">
-          <Link className="header-signin" href="/signin">
-            Sign in
-          </Link>
-          <Link className="header-cta" href="/request-access">
-            Request access
-          </Link>
+          {isSignedIn ? (
+            <Link className="header-cta" href="/account">
+              Account
+            </Link>
+          ) : (
+            <>
+              <Link className="header-signin" href="/signin">
+                Sign in
+              </Link>
+              <Link className="header-cta" href="/request-access">
+                Request access
+              </Link>
+            </>
+          )}
           <button
             className="theme-toggle"
             type="button"
@@ -163,12 +193,20 @@ export function SiteHeader() {
               })}
             </nav>
             <div>
-              <Link href="/signin" onClick={() => setMenuOpen(false)}>
-                Sign in
-              </Link>
-              <Link href="/request-access" onClick={() => setMenuOpen(false)}>
-                Request access
-              </Link>
+              {isSignedIn ? (
+                <Link href="/account" onClick={() => setMenuOpen(false)}>
+                  Account
+                </Link>
+              ) : (
+                <>
+                  <Link href="/signin" onClick={() => setMenuOpen(false)}>
+                    Sign in
+                  </Link>
+                  <Link href="/request-access" onClick={() => setMenuOpen(false)}>
+                    Request access
+                  </Link>
+                </>
+              )}
             </div>
           </div>
         ) : null}

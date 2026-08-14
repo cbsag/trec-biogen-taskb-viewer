@@ -5,28 +5,28 @@ import { requireAccount } from "@/lib/account";
 
 export const metadata: Metadata = {
   title: "Usage",
-  description: "BioEvidence AI usage and API access shell.",
+  description: "BioEvidence AI usage and API access.",
 };
 
 export default async function AccountUsagePage() {
   const { counts, profile } = await requireAccount("/account/usage");
   const usageRows = [
-    ["Preview searches", "Public preview", "No account required"],
+    ["Workspace searches", "Available", "Public access"],
     [
-      "Live QA requests",
-      profile.access_status === "approved" ? "Ready for backend" : "Pending approval",
-      "Rate limited",
+      "Advanced QA",
+      profile.access_status === "approved" ? "Approved" : "Access request",
+      "Controlled use",
     ],
-    ["API keys", "Not issued", "Private beta"],
+    ["API keys", "Managed", "Upon approval"],
     [ "Saved answers", String(counts.savedAnswers), "Workspace feature"],
-    ["Usage events", String(counts.usageEvents), "Recorded after live QA"],
+    ["Usage events", String(counts.usageEvents), "Account activity"],
   ];
 
   return (
     <AccountConsole
       active="/account/usage"
       title="Usage and access"
-      description="Usage limits, API keys, and saved answer activity for the private beta workspace."
+      description="Track account activity, access level, saved answers, and API availability."
       profile={profile}
     >
       <div className="account-table">

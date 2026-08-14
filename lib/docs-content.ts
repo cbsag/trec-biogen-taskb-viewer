@@ -19,7 +19,7 @@ export const docsPages: BioEvidenceDoc[] = [
         heading: "What it is",
         body: [
           "BioEvidence AI is a biomedical question-answering product designed for answers that can be inspected. It combines retrieval, evidence selection, answer generation, and citation control into one reviewable workflow.",
-          "The public preview uses curated BioGen outputs today. The product shell is prepared for a live QA backend with accounts, rate limits, and user workspaces.",
+          "The product brings together an answer workspace, account access, citation review, and transparent process traces for evidence-grounded biomedical QA.",
         ],
       },
       {
@@ -39,7 +39,7 @@ export const docsPages: BioEvidenceDoc[] = [
       {
         heading: "Pipeline",
         body: [
-          "The public preview follows the same product workflow the live system will use: question reformulation, common BM25 retrieval, sparse or dense path selection, reranking, citation selection, and answer generation.",
+          "The workflow moves through question reformulation, common BM25 retrieval, sparse or dense path selection, reranking, citation selection, and answer generation.",
           "Each step is shown as a process trail so the reader can inspect what the system is doing without reading a full research report first.",
         ],
       },
@@ -73,20 +73,20 @@ export const docsPages: BioEvidenceDoc[] = [
   },
   {
     slug: "public-preview",
-    title: "Public preview",
+    title: "Answer workspace",
     description:
-      "What the current BioEvidence product preview can and cannot do today.",
+      "How the current BioEvidence answer workspace is organized.",
     sections: [
       {
         heading: "Available now",
         body: [
-          "The preview supports curated biomedical questions, saved answer outputs, switchable system configurations, typed answer generation, process visibility, and PubMed-linked evidence.",
+          "The answer workspace supports curated biomedical questions, saved answer outputs, switchable system configurations, typed answer generation, process visibility, and PubMed-linked evidence.",
         ],
       },
       {
-        heading: "Backend scope",
+        heading: "Account workspace",
         body: [
-          "Live retrieval, live generation, account creation, saved workspaces, user history, and API access will be connected in the backend pass.",
+          "Accounts support sign-in, profile storage, access requests, and workspace pages for usage, saved questions, and settings.",
         ],
       },
     ],
@@ -95,13 +95,13 @@ export const docsPages: BioEvidenceDoc[] = [
     slug: "roadmap",
     title: "Roadmap",
     description:
-      "Planned product work for the live BioEvidence AI system.",
+      "Product work planned for BioEvidence AI.",
     sections: [
       {
         heading: "Near term",
         body: [
-          "The next product pass will connect account state, request access workflow, saved user profiles, and controlled usage limits.",
-          "The live QA backend will run on a rate-limited retrieval and generation service while keeping the same visible answer and evidence workflow.",
+          "The next product pass will deepen saved answer history, workspace settings, controlled usage limits, and API access.",
+          "Live question answering will keep the same visible answer and evidence workflow while adding rate-limited retrieval and generation.",
         ],
       },
       {
@@ -116,7 +116,7 @@ export const docsPages: BioEvidenceDoc[] = [
     slug: "faq",
     title: "FAQ",
     description:
-      "Short answers about BioEvidence AI, the public preview, and the upcoming live system.",
+      "Short answers about BioEvidence AI, accounts, and citation-grounded answers.",
     sections: [
       {
         heading: "Is this clinical advice?",
@@ -127,7 +127,7 @@ export const docsPages: BioEvidenceDoc[] = [
       {
         heading: "Can users create accounts today?",
         body: [
-          "The account screens define the intended private beta workspace. Authentication, profiles, saved history, and live usage limits will be connected in a later backend pass.",
+          "Yes. BioEvidence supports Google sign-in, email sign-in links, profile storage, and access requests. Some workspace capabilities are access controlled.",
         ],
       },
       {

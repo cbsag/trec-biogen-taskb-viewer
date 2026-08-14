@@ -157,7 +157,7 @@ function buildProcessStages(
       icon: Sparkles,
       facts: [
         system.badges?.[0] ?? "Evidence ranking",
-        `${evidenceSources.length} candidates shown in the demo`,
+        `${evidenceSources.length} candidates in view`,
       ],
     },
     {
@@ -193,7 +193,7 @@ function buildProcessStages(
       icon: ShieldCheck,
       facts: [
         `${summary.uniquePmids.length} cited PMIDs`,
-        "For exploration only",
+        "Visible evidence trail",
       ],
     },
   ];

@@ -5,7 +5,7 @@ import { signInWithEmail, signInWithGoogle } from "@/app/auth/actions";
 
 export const metadata: Metadata = {
   title: "Sign In",
-  description: "Sign in to the BioEvidence AI private beta workspace.",
+  description: "Sign in to BioEvidence AI.",
 };
 
 type SignInPageProps = {
@@ -26,13 +26,13 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
     <main className="auth-page compact">
       <section className="shell auth-layout">
         <div className="auth-copy">
-          <span>Account access</span>
+          <span>Sign in</span>
           <h1>Sign in to BioEvidence.</h1>
           <p>
-            Account access is prepared for the private beta workspace. The
-            public preview remains available without sign in.
+            Continue with Google or use an email link for an existing
+            BioEvidence account.
           </p>
-          <Link href="/preview">Open public preview</Link>
+          <Link href="/preview">Open answer workspace</Link>
         </div>
 
         <div className="auth-panel">
@@ -46,7 +46,7 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
           <form action={signInWithEmail}>
             <input type="hidden" name="next" value={next} />
           <label>
-            <span>Email</span>
+            <span>Account email</span>
               <input name="email" placeholder="you@example.com" type="email" />
           </label>
             <button type="submit">
@@ -54,7 +54,7 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
           </button>
           </form>
           <p>
-            Need access? <Link href="/request-access">Request private beta access</Link>.
+            New to BioEvidence? <Link href="/request-access">Request access</Link>.
           </p>
           <Link href="/signup">Create account</Link>
         </div>

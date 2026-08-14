@@ -15,11 +15,10 @@ export default function DocsPage() {
       <section className="docs-hero">
         <div className="shell">
           <span>BioEvidence docs</span>
-          <h1>Understand the product, preview, and roadmap.</h1>
+          <h1>Understand the product workflow.</h1>
           <p>
-            A concise guide to what BioEvidence AI is, how the public preview
-            works, and how accounts, workspaces, and live question answering
-            will connect.
+            A concise guide to BioEvidence AI, citation-grounded answers,
+            account workspaces, and the retrieval pipeline behind the product.
           </p>
         </div>
       </section>

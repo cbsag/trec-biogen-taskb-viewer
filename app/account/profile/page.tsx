@@ -29,7 +29,7 @@ export default async function AccountProfilePage({
     <AccountConsole
       active="/account/profile"
       title="User profile"
-      description="Profile fields for role, organization, use case, and BioEvidence workspace preferences."
+      description="Keep your role, organization, and use case attached to your BioEvidence workspace."
       profile={profile}
     >
       <form className="account-form" action={updateProfile}>

@@ -7,7 +7,7 @@ import { requireAccount } from "@/lib/account";
 
 export const metadata: Metadata = {
   title: "Account",
-  description: "BioEvidence AI account workspace shell.",
+  description: "BioEvidence AI account workspace.",
 };
 
 export default async function AccountPage() {
@@ -17,27 +17,24 @@ export default async function AccountPage() {
     <AccountConsole
       active="/account"
       title="Workspace overview"
-      description="The private beta workspace layout for saved questions, profiles, usage limits, and API access."
+      description="A single place for your BioEvidence profile, saved questions, usage visibility, and access settings."
       profile={profile}
     >
       <div className="account-card-grid">
         <article>
-          <span>Status</span>
+          <span>Access</span>
           <strong>{profile.access_status}</strong>
-          <p>
-            Approved users will get access to the live QA backend when it is
-            connected.
-          </p>
+          <p>Your current workspace access level.</p>
         </article>
         <article>
           <span>Saved questions</span>
           <strong>{counts.savedQuestions}</strong>
-          <p>Question history will appear after live QA is connected.</p>
+          <p>Questions attached to your account.</p>
         </article>
         <article>
           <span>API access</span>
-          <strong>Not issued</strong>
-          <p>API keys will be managed from the usage page.</p>
+          <strong>{profile.access_status === "approved" ? "Managed" : "Request"}</strong>
+          <p>Controlled access for higher-volume workflows.</p>
         </article>
       </div>
       <Link className="account-next" href="/account/profile">

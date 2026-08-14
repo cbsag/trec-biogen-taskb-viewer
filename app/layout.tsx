@@ -30,10 +30,8 @@ export default function RootLayout({
               <span>Evidence-grounded biomedical question answering</span>
             </div>
             <p>
-              Built by Ganesh Chandrasekar. The public preview uses
-              PubMed-linked evidence outputs while the live QA backend is being
-              prepared.
-              <span>For exploration only, not clinical guidance.</span>
+              Built by Ganesh Chandrasekar for evidence-grounded biomedical
+              question answering with transparent PubMed-linked citations.
             </p>
           </div>
         </footer>

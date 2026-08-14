@@ -5,7 +5,7 @@ import { createAccountWithEmail, signInWithGoogle } from "@/app/auth/actions";
 
 export const metadata: Metadata = {
   title: "Create Account",
-  description: "Create a BioEvidence AI private beta account.",
+  description: "Create a BioEvidence AI account.",
 };
 
 type SignUpPageProps = {
@@ -25,13 +25,13 @@ export default async function SignUpPage({ searchParams }: SignUpPageProps) {
     <main className="auth-page">
       <section className="shell auth-layout">
         <div className="auth-copy">
-          <span>Private beta</span>
+          <span>Create account</span>
           <h1>Create a BioEvidence account.</h1>
           <p>
-            This account screen is ready for authentication, profile storage,
-            saved questions, and usage limits in the private beta workspace.
+            Set up your workspace profile so BioEvidence can organize answers,
+            evidence review, and access preferences around your role.
           </p>
-          <Link href="/docs/public-preview">What works today?</Link>
+          <Link href="/docs/introduction">Read the product overview</Link>
         </div>
 
         <div className="auth-panel">

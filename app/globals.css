@@ -2023,36 +2023,47 @@ html[data-theme="focus"] .bio-logo-asset-focus {
 
 .primary-nav {
   align-self: center;
-  gap: 3px;
-  padding: 4px;
-  border: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--white) 78%, transparent);
+  gap: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .primary-nav a {
+  position: relative;
   min-width: auto;
-  min-height: 32px;
-  padding: 0 12px;
+  min-height: 34px;
+  padding: 0 1px;
   border: 0;
-  border-radius: 18px;
+  border-radius: 0;
+  color: var(--muted);
   font-weight: 650;
   transition:
-    background 180ms ease,
     color 180ms ease,
     transform 180ms ease;
 }
 
 .primary-nav a:hover {
-  background: var(--teal-soft);
-  color: var(--ink);
+  color: var(--teal);
   transform: translateY(-1px);
 }
 
 .primary-nav a.active {
   border: 0;
-  background: var(--ink);
-  color: var(--white);
+  background: transparent;
+  color: var(--ink);
+}
+
+.primary-nav a.active::after {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  left: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--teal);
+  content: "";
 }
 
 .header-actions {
@@ -7843,10 +7854,10 @@ html[data-theme="focus"] .mobile-nav-panel {
 }
 
 .product-landing {
-  min-height: min(640px, calc(100svh - 118px));
+  min-height: calc(100vh - 59px);
   display: grid;
   align-items: center;
-  padding: clamp(38px, 6vw, 74px) 0 clamp(30px, 5vw, 50px);
+  padding: clamp(28px, 4vw, 52px) 0 clamp(28px, 4vw, 46px);
   border-bottom: 1px solid var(--line);
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--white) 74%, transparent), transparent 62%),
@@ -7860,11 +7871,11 @@ html[data-theme="focus"] .mobile-nav-panel {
 
 .product-beta-pill {
   width: fit-content;
-  margin: 0 auto 22px;
-  padding: 8px 12px;
-  border: 1px solid color-mix(in srgb, var(--teal) 32%, var(--line));
+  margin: 0 auto 24px;
+  padding: 8px 13px;
+  border: 1px solid color-mix(in srgb, var(--teal) 22%, var(--line));
   border-radius: 999px;
-  background: color-mix(in srgb, var(--teal-soft) 78%, transparent);
+  background: color-mix(in srgb, var(--white) 72%, transparent);
   color: var(--teal);
   font: 700 10px/1 var(--mono);
   text-transform: uppercase;
@@ -8044,18 +8055,47 @@ html[data-theme="focus"] .product-primary-action {
 
 .product-signal-row span {
   padding: 7px 10px;
-  border: 1px solid color-mix(in srgb, var(--line) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
   border-radius: 999px;
   color: var(--muted);
   font-size: 11px;
+}
+
+.product-scroll-cue {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  margin: 22px auto 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--white) 68%, transparent);
+  color: var(--teal);
+  text-decoration: none;
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.product-scroll-cue:hover {
+  border-color: color-mix(in srgb, var(--teal) 44%, var(--line));
+  transform: translateY(2px);
 }
 
 .product-system-section,
 .product-proof-section,
 .product-beta-section,
 .product-docs-cta {
-  padding: clamp(54px, 8vw, 86px) 0;
+  scroll-margin-top: 72px;
+  padding: clamp(64px, 9vw, 112px) 0;
   border-bottom: 1px solid var(--line);
+}
+
+.product-system-section,
+.product-beta-section {
+  min-height: calc(100vh - 59px);
+  display: grid;
+  align-items: center;
 }
 
 .product-system-section,
@@ -8114,17 +8154,18 @@ html[data-theme="focus"] .product-primary-action {
 .product-step-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-top: 34px;
+  gap: clamp(18px, 3vw, 34px);
+  margin-top: 42px;
 }
 
 .product-step-grid article,
 .product-proof-grid article {
   min-width: 0;
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--paper) 58%, var(--white));
+  padding: 18px 0 0;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--line-strong) 74%, transparent);
+  border-radius: 0;
+  background: transparent;
 }
 
 .product-step-grid svg {
@@ -8134,7 +8175,7 @@ html[data-theme="focus"] .product-primary-action {
 .product-step-grid strong,
 .product-proof-grid strong {
   display: block;
-  margin-top: 18px;
+  margin-top: 16px;
   color: var(--ink);
   font-size: 14px;
 }
@@ -8166,10 +8207,9 @@ html[data-theme="focus"] .product-primary-action {
   display: flex;
   align-items: center;
   gap: 11px;
-  padding: 0 14px;
-  border: 1px solid color-mix(in srgb, var(--line) 82%, transparent);
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--white) 72%, transparent);
+  padding: 0 0 0 14px;
+  border-left: 2px solid color-mix(in srgb, var(--teal) 34%, var(--line));
+  background: transparent;
   color: var(--ink-soft);
   font-size: 13px;
   font-weight: 650;
@@ -8182,7 +8222,7 @@ html[data-theme="focus"] .product-primary-action {
 .product-proof-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: clamp(18px, 3vw, 34px);
   margin-top: 28px;
 }
 
@@ -8234,6 +8274,29 @@ html[data-theme="focus"] .product-primary-action {
   border: 1px solid var(--line);
   background: var(--white);
   color: var(--ink);
+}
+
+@keyframes product-section-rise {
+  from {
+    opacity: 0.18;
+    transform: translateY(34px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .product-system-section > .shell,
+  .product-beta-section > .shell,
+  .product-proof-section > .shell,
+  .product-docs-cta > .shell {
+    animation: product-section-rise linear both;
+    animation-range: entry 0% cover 34%;
+    animation-timeline: view();
+  }
 }
 
 .docs-page,
@@ -8451,11 +8514,12 @@ html[data-theme="focus"] .product-primary-action {
 .auth-panel {
   display: grid;
   gap: 15px;
-  padding: 26px;
-  border: 1px solid var(--line);
+  padding: clamp(24px, 4vw, 34px);
+  border: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
   border-radius: 8px;
-  background: color-mix(in srgb, var(--white) 90%, transparent);
-  box-shadow: var(--shadow);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--white) 92%, transparent), color-mix(in srgb, var(--paper) 72%, transparent));
+  box-shadow: 0 22px 70px rgba(29, 37, 40, 0.08);
 }
 
 .auth-panel form {
@@ -8482,11 +8546,24 @@ html[data-theme="focus"] .product-primary-action {
 .account-form input,
 .account-form textarea {
   width: 100%;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--white);
+  border: 1px solid color-mix(in srgb, var(--line) 82%, transparent);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--white) 92%, transparent);
   color: var(--ink);
   font-size: 13px;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.auth-panel input:focus,
+.auth-panel textarea:focus,
+.auth-panel select:focus,
+.account-form input:focus,
+.account-form textarea:focus {
+  outline: 0;
+  border-color: color-mix(in srgb, var(--teal) 48%, var(--line));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 13%, transparent);
 }
 
 .auth-panel input,
@@ -8593,9 +8670,9 @@ html[data-theme="focus"] .account-disabled-action {
 
 .account-layout {
   display: grid;
-  grid-template-columns: 270px minmax(0, 1fr);
-  gap: clamp(28px, 6vw, 64px);
-  padding: 44px 0 82px;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: clamp(34px, 6vw, 76px);
+  padding: clamp(42px, 7vw, 76px) 0 88px;
 }
 
 .account-sidebar {
@@ -8604,10 +8681,10 @@ html[data-theme="focus"] .account-disabled-action {
   align-self: start;
   display: grid;
   gap: 11px;
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--white) 86%, transparent);
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .account-sidebar > strong {
@@ -8640,7 +8717,9 @@ html[data-theme="focus"] .account-disabled-action {
 .account-sidebar nav {
   display: grid;
   gap: 3px;
-  margin-top: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
 }
 
 .account-sidebar nav a {
@@ -8648,7 +8727,7 @@ html[data-theme="focus"] .account-disabled-action {
   display: flex;
   align-items: center;
   gap: 9px;
-  padding: 0 10px;
+  padding: 0 11px;
   border-radius: 7px;
   color: var(--ink-soft);
   font-size: 12px;
@@ -8691,6 +8770,8 @@ html[data-theme="focus"] .account-disabled-action {
 
 .account-heading {
   max-width: 680px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
 }
 
 .account-heading p {
@@ -8703,16 +8784,17 @@ html[data-theme="focus"] .account-disabled-action {
 .account-card-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 30px;
+  gap: clamp(18px, 3vw, 34px);
+  margin-top: 34px;
 }
 
 .account-card-grid article {
-  min-height: 150px;
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--white) 86%, transparent);
+  min-height: 136px;
+  padding: 18px 0 0;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--line-strong) 72%, transparent);
+  border-radius: 0;
+  background: transparent;
 }
 
 .account-card-grid span {
@@ -8753,18 +8835,19 @@ html[data-theme="focus"] .account-disabled-action {
   max-width: 680px;
   display: grid;
   gap: 15px;
-  margin-top: 30px;
+  margin-top: 32px;
 }
 
 .account-table {
   display: grid;
   gap: 0;
   max-width: 760px;
-  margin-top: 30px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  margin-top: 32px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
   overflow: hidden;
-  background: color-mix(in srgb, var(--white) 82%, transparent);
+  background: transparent;
 }
 
 .account-table > div {
@@ -8772,7 +8855,7 @@ html[data-theme="focus"] .account-disabled-action {
   grid-template-columns: 1fr 150px 160px;
   align-items: center;
   gap: 14px;
-  padding: 16px;
+  padding: 16px 0;
   border-bottom: 1px solid var(--line);
 }
 
@@ -8803,10 +8886,11 @@ html[data-theme="focus"] .account-disabled-action {
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  padding: 0 16px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--white) 82%, transparent);
+  padding: 0 0 0 14px;
+  border: 0;
+  border-left: 2px solid color-mix(in srgb, var(--teal) 34%, var(--line));
+  border-radius: 0;
+  background: transparent;
   color: var(--ink-soft);
   font-size: 13px;
   font-weight: 650;
@@ -8994,6 +9078,16 @@ html[data-theme="focus"] .account-disabled-action {
   .product-landing {
     min-height: auto;
     padding-top: 48px;
+  }
+
+  .product-system-section,
+  .product-beta-section {
+    min-height: auto;
+    display: block;
+  }
+
+  .product-scroll-cue {
+    display: none;
   }
 
   .product-search-strip {

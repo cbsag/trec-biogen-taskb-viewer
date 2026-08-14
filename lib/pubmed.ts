@@ -1,7 +1,7 @@
 const PUBMED_BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils";
 const API_KEY = process.env.PUBMED_API_KEY ?? "";
 const CONTACT_EMAIL = process.env.CONTACT_EMAIL ?? "";
-const TOOL_NAME = process.env.TOOL_NAME ?? "bioevidence-ai-demo";
+const TOOL_NAME = process.env.TOOL_NAME ?? "bioevidence-ai";
 
 export type PubMedCitation = {
   pmid: string;

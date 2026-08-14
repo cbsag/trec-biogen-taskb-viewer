@@ -32,12 +32,14 @@ export function AccountConsole({
   profile,
   children,
 }: AccountConsoleProps) {
+  const displayName = profile.full_name || profile.email || "Workspace";
+
   return (
     <main className="account-page">
       <div className="shell account-layout">
         <aside className="account-sidebar">
-          <span>Private beta</span>
-          <strong>BioEvidence workspace</strong>
+          <span>Account</span>
+          <strong>{displayName}</strong>
           <p>
             {profile.email}
             <small>{profile.access_status}</small>
@@ -64,7 +66,7 @@ export function AccountConsole({
 
         <section className="account-content">
           <div className="account-heading">
-            <span>Workspace</span>
+            <span>BioEvidence</span>
             <h1>{title}</h1>
             <p>{description}</p>
           </div>

@@ -5,14 +5,14 @@ import { requireAccount } from "@/lib/account";
 
 export const metadata: Metadata = {
   title: "Settings",
-  description: "BioEvidence AI account settings shell.",
+  description: "BioEvidence AI account settings.",
 };
 
 const settings = [
   "Save completed answers to workspace",
   "Show process trail by default",
   "Require citation evidence before answer export",
-  "Email private beta updates",
+  "Email product updates",
 ];
 
 export default async function AccountSettingsPage() {
@@ -22,7 +22,7 @@ export default async function AccountSettingsPage() {
     <AccountConsole
       active="/account/settings"
       title="Workspace settings"
-      description="Workspace preferences for answer review, saved history, citation checks, and private beta updates."
+      description="Set defaults for answer review, saved history, citation checks, and product updates."
       profile={profile}
     >
       <form className="account-settings-list">

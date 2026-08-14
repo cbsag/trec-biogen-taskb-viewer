@@ -8,7 +8,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
   title: "Request Access",
-  description: "Request private beta access to BioEvidence AI.",
+  description: "Request access to BioEvidence AI.",
 };
 
 type RequestAccessPageProps = {
@@ -37,12 +37,12 @@ export default async function RequestAccessPage({
     <main className="auth-page">
       <section className="shell auth-layout">
         <div className="auth-copy">
-          <span>Private beta</span>
+          <span>Access</span>
           <h1>Request access to BioEvidence AI.</h1>
           <p>
-            The live system is being prepared with accounts, rate limits, and a
-            controlled QA backend. This is the intended access flow for the
-            private beta.
+            Tell me who you are and how you want to use BioEvidence. I use
+            access requests to prioritize the right research and product
+            workflows.
           </p>
           <Link href="/docs/roadmap">
             View roadmap
@@ -97,10 +97,7 @@ export default async function RequestAccessPage({
           <button type="submit">
             Join request list
           </button>
-          <p>
-            Requests are saved to the BioEvidence Supabase workspace after the
-            database migration is applied.
-          </p>
+          <p>I review requests personally and follow up when access is opened.</p>
         </form>
       </section>
     </main>

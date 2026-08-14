@@ -5,9 +5,9 @@ import { loadBioEvidenceSample } from "@/lib/bioevidence-sample";
 import { findSampleSystem, findSampleTopic } from "@/lib/bioevidence-utils";
 
 export const metadata: Metadata = {
-  title: "Public Preview",
+  title: "Answer Workspace",
   description:
-    "Try the BioEvidence AI public preview and inspect PubMed-linked answers.",
+    "Ask BioEvidence AI and inspect PubMed-linked evidence-grounded answers.",
 };
 
 type PreviewPageProps = {

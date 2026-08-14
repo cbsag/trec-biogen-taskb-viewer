@@ -45,7 +45,7 @@ export default function ContactPage() {
           <p>
             For product feedback, research collaboration, early access, or a
             walkthrough of the BioEvidence workflow, use the links below or
-            start from the private beta request page.
+            start from the access request page.
           </p>
           <div className="contact-actions">
             <Link href="/request-access">
@@ -63,8 +63,8 @@ export default function ContactPage() {
           <MessagesSquare size={24} aria-hidden="true" />
           <strong>Useful context to share</strong>
           <p>
-            Mention whether you want to review the public preview, discuss the
-            live QA backend, evaluate retrieval behavior, or connect around
+            Mention whether you want to evaluate retrieval behavior, review
+            citation grounding, discuss product access, or connect around
             biomedical AI work.
           </p>
         </aside>

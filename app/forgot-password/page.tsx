@@ -30,8 +30,8 @@ export default async function ForgotPasswordPage({
           <span>Account recovery</span>
           <h1>Send an account link.</h1>
           <p>
-            BioEvidence uses passwordless account access for now. Enter your
-            email and Supabase will send a secure sign-in link.
+            Enter your account email and BioEvidence will send a secure sign-in
+            link.
           </p>
         </div>
 

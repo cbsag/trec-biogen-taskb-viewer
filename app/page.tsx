@@ -2,8 +2,8 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
+  ChevronDown,
   FileText,
-  LockKeyhole,
   Search,
   ShieldCheck,
   Sparkles,
@@ -36,11 +36,11 @@ const productSteps = [
   },
 ];
 
-const betaSurfaces = [
-  "Saved question history",
-  "User profiles and workspace settings",
-  "Usage limits and API access controls",
-  "Live retrieval endpoint for controlled QA",
+const workspaceSurfaces = [
+  "Question history and saved answers",
+  "Profile-aware review workspace",
+  "Usage controls for live QA access",
+  "Evidence-first answer export",
 ];
 
 export default function ProductHomePage() {
@@ -60,7 +60,7 @@ export default function ProductHomePage() {
     <main className="product-site-home">
       <section className="product-landing">
         <div className="shell product-landing-inner">
-          <div className="product-beta-pill">Private beta · public preview</div>
+          <div className="product-beta-pill">Biomedical evidence workspace</div>
           <BioEvidenceLogo
             className="bio-logo-mark product-landing-logo"
             variant="wordmark"
@@ -75,7 +75,7 @@ export default function ProductHomePage() {
           <div className="product-landing-actions">
             <Link className="product-primary-action" href={previewHref}>
               <Search size={16} aria-hidden="true" />
-              Try public preview
+              Ask a question
             </Link>
             <Link className="product-secondary-action" href="/docs">
               <BookOpen size={16} aria-hidden="true" />
@@ -92,16 +92,20 @@ export default function ProductHomePage() {
               <strong>{defaultTopic.question}</strong>
             </div>
             <em>
-              Open preview
+              Open workspace
               <ArrowRight size={14} aria-hidden="true" />
             </em>
           </Link>
 
           <div className="product-signal-row" aria-label="Product status">
-            <span>{sample.stats.saved_answers} saved preview answers</span>
+            <span>{sample.stats.saved_answers} evidence-grounded answers</span>
             <span>{sample.stats.unique_pmids.toLocaleString()} PubMed IDs</span>
-            <span>Live QA backend planned</span>
+            <span>Inspectable reasoning path</span>
           </div>
+
+          <Link className="product-scroll-cue" href="#how-it-works" aria-label="Scroll to workflow">
+            <ChevronDown size={18} aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
@@ -111,9 +115,9 @@ export default function ProductHomePage() {
             <span>How it works</span>
             <h2>Built for answers that can be inspected.</h2>
             <p>
-              The current preview runs on curated outputs. The product surface
-              is designed around the same retrieval, generation, and review
-              workflow the live backend will support.
+              BioEvidence keeps the question, retrieval path, citations, and
+              generated answer in one review flow so the evidence stays visible
+              from query to conclusion.
             </p>
           </div>
 
@@ -135,26 +139,25 @@ export default function ProductHomePage() {
       <section className="product-beta-section">
         <div className="shell product-beta-grid">
           <div>
-            <span>Private beta</span>
-            <h2>Account pages are ready for the backend pass.</h2>
+            <span>Workspace</span>
+            <h2>A focused place to review biomedical answers.</h2>
             <p>
-              The frontend now includes sign in, access request, profile,
-              usage, and settings surfaces. Authentication, saved history, and
-              usage limits will connect in the backend pass.
+              Accounts keep the workflow centered on saved questions, source
+              review, profile context, usage visibility, and controlled access
+              to higher-touch answer workflows.
             </p>
             <div className="product-landing-actions compact">
               <Link className="product-primary-action" href="/request-access">
                 Request access
               </Link>
               <Link className="product-secondary-action" href="/account">
-                View account shell
+                Open account
               </Link>
             </div>
           </div>
           <ul>
-            {betaSurfaces.map((surface) => (
+            {workspaceSurfaces.map((surface) => (
               <li key={surface}>
-                <LockKeyhole size={15} aria-hidden="true" />
                 <span>{surface}</span>
               </li>
             ))}
@@ -181,7 +184,7 @@ export default function ProductHomePage() {
             </article>
             <article>
               <strong>{sample.stats.selectable_systems}</strong>
-              <span>Preview systems</span>
+              <span>Answer systems</span>
               <small>Submitted and thesis configurations</small>
             </article>
           </div>
@@ -196,7 +199,7 @@ export default function ProductHomePage() {
         <div className="shell">
           <div>
             <span>Documentation</span>
-            <h2>Understand the product, the preview, and the roadmap.</h2>
+            <h2>Understand the workflow, citations, and evaluation context.</h2>
           </div>
           <Link href="/docs">
             Open docs
