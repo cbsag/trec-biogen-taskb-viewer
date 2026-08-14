@@ -32,7 +32,7 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
             Continue with Google or use an email link for an existing
             BioEvidence account.
           </p>
-          <Link href="/preview">Open answer workspace</Link>
+          <Link href="/ask?mode=examples">Open example workspace</Link>
         </div>
 
         <div className="auth-panel">

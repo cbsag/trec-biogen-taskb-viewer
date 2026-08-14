@@ -113,7 +113,7 @@ export async function POST(request: NextRequest) {
   const { data: event } = await admin
     .from("qa_events")
     .insert({
-      detail: "Your question is queued for the BioEvidence worker.",
+      detail: "Your question is queued for BioEvidence.",
       job_id: job.id,
       payload: { system_id: systemId },
       sequence: 1,

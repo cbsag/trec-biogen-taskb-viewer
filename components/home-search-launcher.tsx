@@ -17,8 +17,12 @@ type HomeSearchLauncherProps = {
 };
 
 function traceHref(topicId: string, systemId: string): string {
-  const params = new URLSearchParams({ topic: topicId, system: systemId });
-  return `/preview?${params.toString()}`;
+  const params = new URLSearchParams({
+    mode: "examples",
+    system: systemId,
+    topic: topicId,
+  });
+  return `/ask?${params.toString()}`;
 }
 
 function topicOptionLabel(topic: BioEvidenceTopic): string {

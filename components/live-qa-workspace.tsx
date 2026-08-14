@@ -193,7 +193,7 @@ export function LiveQAWorkspace({
           <p>
             Submit a biomedical question and watch the retrieval, evidence
             selection, answer generation, and citation trail update as the
-            worker runs.
+            system processes it.
           </p>
         </div>
       </section>
@@ -260,7 +260,7 @@ export function LiveQAWorkspace({
                   ))}
                 </div>
               ) : (
-                <p>Evidence sources will appear as the worker attaches them.</p>
+                <p>Evidence sources will appear as BioEvidence attaches them.</p>
               )}
             </details>
           </article>

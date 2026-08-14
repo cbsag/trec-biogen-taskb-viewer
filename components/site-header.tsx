@@ -15,7 +15,7 @@ const navigation = [
 ];
 
 const menuNavigation = [
-  { href: "/preview", label: "Examples" },
+  { href: "/ask?mode=examples", label: "Examples" },
   { href: "/results", label: "Results" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
